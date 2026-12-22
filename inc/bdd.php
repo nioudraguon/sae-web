@@ -5,7 +5,7 @@ $dsn = 'pgsql:host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_NAME') . ';ss
 try {
 
     $pdo = new PDO($dsn, getenv('DB_USER'), getenv('DB_PASS'),
-    [ PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // si une requête échoue, lève une exception (le pdoexception de la connexion se crée toujours si ya une erreur)
+    [ PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // si une requête échoue, lève une exception (le pdoexception de la connexion se crée toujours si y a une erreur)
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO:: FETCH_ASSOC, // les résultats viennent sous la forme ['nom' => 'eden'], évite doublon par numéro de colonne
     ]);
 

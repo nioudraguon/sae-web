@@ -1,3 +1,8 @@
+<?php // Impossible d'accéder à cette page sans connexion
+require __DIR__ . '/../inc/session.php'; 
+exiger_connexion();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

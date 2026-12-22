@@ -2,7 +2,7 @@
 // Démarrage de la session avec un cookie protégé
 $https = str_starts_with((string)getenv('APP_URL'), 'https://');
 
-ini_set('session.use_strict_mode', '1'); // refuse session inventé par le visiteur
+ini_set('session.use_strict_mode', '1'); // refuse session inventée par le visiteur
 session_set_cookie_params([
     
     'lifetime' => 0, // cookie supprimé à la fermeture du navigateur
@@ -12,7 +12,7 @@ session_set_cookie_params([
     'samesite' => 'Lax', // cookie pas envoyé lors des POST venant d'un autre site (protection contre le CSRF)
 
 ]);
-session_start(); // récupère ou créer la session
+session_start(); // récupère ou crée la session
 
 // Redirection vers l'accueil si aucun utilisateur n'est connecté
 function exiger_connexion(): void 
@@ -22,5 +22,6 @@ function exiger_connexion(): void
         header('Location: index.php');
         exit;
     }
+    header('Cache-control: no-store'); // pour ne pas garder la page en mémoire après une déconnexion
 
 }

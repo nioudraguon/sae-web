@@ -1,3 +1,8 @@
+<?php // Impossible d'accéder à cette page sans connexion
+require __DIR__ . '/../inc/session.php'; 
+exiger_connexion();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,7 +17,7 @@
             <span class="de">B</span><span class="de">O</span><span class="de">G</span><span class="de">G</span><span class="de">L</span><span class="de">E</span>
         </a>
         <div class="compte">
-            <span>Connecté : <strong>pseudo</strong></span>
+            <span>Connecté : <strong><?= htmlspecialchars($_SESSION['pseudo']) ?></strong></span>
             <form method="post" action="deconnexion.php">
                 <button type="submit" class="bouton-secondaire">Se déconnecter</button>
             </form>

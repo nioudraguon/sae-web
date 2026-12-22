@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton
         exit;
 
     }
-    $erreur = 'Pseudo ou mot de passe incorrect'; // charge le message d'erreur dans le partie HTML
+    $erreur = 'Pseudo ou mot de passe incorrect'; // charge le message d'erreur dans la partie HTML
 }
 ?>
 
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton
 
             <form method="post" action="index.php">
                 <label for="pseudo">Pseudo</label>
-                <input type="text" id="pseudo" name="pseudo" required autocomplete="username" value="<?=  htmlspecialchars($pseudo) ?>"> <!-- POUr que le pseudo reste rempli -->
+                <input type="text" id="pseudo" name="pseudo" required autocomplete="username" value="<?=  htmlspecialchars($pseudo) ?>"> <!-- Pour que le pseudo reste rempli -->
 
                 <label for="mdp">Mot de passe</label>
                 <input type="password" id="mdp" name="mdp" required autocomplete="current-password">
