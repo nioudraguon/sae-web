@@ -12,7 +12,7 @@ session_set_cookie_params([
     'samesite' => 'Lax', // cookie pas envoyé lors des POST venant d'un autre site (protection contre le CSRF)
 
 ]);
-session_start();
+session_start(); // récupère ou créer la session
 
 // Redirection vers l'accueil si aucun utilisateur n'est connecté
 function exiger_connexion(): void 

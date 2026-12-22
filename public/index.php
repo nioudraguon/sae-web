@@ -1,3 +1,50 @@
+<?php
+require __DIR__ . '/../inc/bdd.php'; // Ouverture de la connexion à la BDD
+require __DIR__ . '/../inc/session.php'; // Démarrage ou récupération de la session
+
+
+// Un utilisateur déjà connecté est envoyé vers la page parties.php
+if (isset($_SESSION['id'])) {
+
+    header('Location: parties.php');
+    exit;
+
+}
+
+$pseudo = ''; $erreur = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton connecter)
+
+    $pseudo = $_POST['pseudo'] ?? '';
+    $mdp = $_POST['mdp'] ?? '';
+
+    // Interdiction des valeurs qui ne sont pas du texte
+    if (!is_string($pseudo) || !is_string($mdp)) {
+
+        $pseudo = '';
+        $mdp = '';
+
+    }
+
+    $pseudo = trim($pseudo); // retire les espaces au début ou à la fin (au cas où il y en a)
+
+    $requete = $pdo->prepare('SELECT id, nom, mdp_hache FROM utilisateur WHERE nom = ?');
+    $requete->execute([$pseudo]); // met le pseudo à la place de '?'
+    $utilisateur = $requete->fetch(); // récupère une ligne du résultat de la requête (tableau associatif)
+
+    if ($utilisateur !== false && password_verify($mdp, $utilisateur['mdp_hache'])) {
+
+        session_regenerate_id(true);
+        $_SESSION['id'] = $utilisateur['id'];
+        $_SESSION['pseudo'] = $utilisateur['nom'];
+        header('Location: parties.php');
+        exit;
+
+    }
+    $erreur = 'Pseudo ou mot de passe incorrect'; // charge le message d'erreur dans le partie HTML
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -27,11 +74,13 @@
             <h1>Connexion</h1>
 
             <!-- Zone d'affichage des messages d'erreur ou de confirmation -->
-            <p class="message erreur">Pseudo ou mot de passe incorrect.</p>
+            <?php if ($erreur !== ''): ?>
+                <p class="message erreur"><?= htmlspecialchars($erreur) ?></p>
+            <?php endif; ?>
 
             <form method="post" action="index.php">
                 <label for="pseudo">Pseudo</label>
-                <input type="text" id="pseudo" name="pseudo" required autocomplete="username">
+                <input type="text" id="pseudo" name="pseudo" required autocomplete="username" value="<?=  htmlspecialchars($pseudo) ?>"> <!-- POUr que le pseudo reste rempli -->
 
                 <label for="mdp">Mot de passe</label>
                 <input type="password" id="mdp" name="mdp" required autocomplete="current-password">
