@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton cr�
     // Test des champs 
     if (!preg_match('/^[A-Za-z0-9_]{3,30}$/', $pseudo)) {
 
-        $erreurs[] = 'Le pseudo doit contenir de 3 à 30 caractères (lettres sans accent, chiffres ou _.';
+        $erreurs[] = 'Le pseudo doit contenir de 3 à 30 caractères (lettres sans accent, chiffres ou _.)';
     }
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || strlen($email) > 254) {
         $erreurs[] = 'Adresse email invalide.';

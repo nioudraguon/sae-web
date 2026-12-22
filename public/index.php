@@ -12,7 +12,7 @@ if (isset($_SESSION['id'])) {
 }
 
 $pseudo = ''; $erreur = '';
-$message = isset($_GET['inscrit']) ? 'Compte crée : vous pouvez vous connecter.' : '';
+$message = isset($_GET['inscrit']) ? 'Compte créé : vous pouvez vous connecter.' : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton connecter)
 
