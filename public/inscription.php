@@ -43,6 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton cr�
     if (strlen($mdp) > 72) {
         $erreurs[] = 'Le mot de passe ne doit pas dépasser 72 caractères.';
     }
+    if ($mdp !== $mdp_confirmation) {
+        $erreurs[] = 'Le mot de passe doit être identique.';
+    }
     
     if (count($erreurs) === 0) { // Si aucune erreur, le compte peut être créé
 
