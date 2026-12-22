@@ -1,0 +1,202 @@
+/* Palette de couleurs : plateau bleu, dés crème, accent orange */
+:root {
+    --plateau: #1f4e79;
+    --de: #f6eedc;
+    --texte: #222;
+    --accent: #e8772e;
+    --erreur: #b3261e;
+    --succes: #2e7d32;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texte);
+    background: #eef2f6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem 1rem;
+}
+
+/* En-tête */
+.entete {
+    background: var(--plateau);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.slogan {
+    margin: 0;
+}
+
+.compte {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Dés */
+.de {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--de);
+    color: var(--texte);
+    font-weight: bold;
+    font-size: 1.4rem;
+    border-radius: 0.4rem;
+    box-shadow: 0 3px 0 #c9bfa8;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(4, 3.5rem);
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--plateau);
+    border-radius: 0.8rem;
+}
+
+.grille .de {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.8rem;
+}
+
+/* Cartes et formulaires */
+.carte {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+}
+
+.carte.large {
+    max-width: 700px;
+}
+
+h1 {
+    margin-top: 0;
+    color: var(--plateau);
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    border: 1px solid #aaa;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+button,
+.bouton {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.2rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form button {
+    width: 100%;
+}
+
+.compte form button,
+.bouton-secondaire {
+    width: auto;
+    margin: 0;
+    background: transparent;
+    border: 1px solid white;
+}
+
+.liens {
+    margin-top: 1.5rem;
+    line-height: 1.8;
+}
+
+a {
+    color: var(--plateau);
+}
+
+/* Messages */
+.message {
+    padding: 0.7rem;
+    border-radius: 0.4rem;
+}
+
+.erreur {
+    background: #fdecea;
+    color: var(--erreur);
+}
+
+.succes {
+    background: #e8f5e9;
+    color: var(--succes);
+}
+
+/* Tableau des parties */
+table {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: var(--plateau);
+    color: white;
+}
+
+/* Pied de page */
+.pied {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+}
