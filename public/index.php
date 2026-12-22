@@ -12,6 +12,7 @@ if (isset($_SESSION['id'])) {
 }
 
 $pseudo = ''; $erreur = '';
+$message = isset($_GET['inscrit']) ? 'Compte crée : vous pouvez vous connecter.' : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton connecter)
 
@@ -76,6 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton
             <!-- Zone d'affichage des messages d'erreur ou de confirmation -->
             <?php if ($erreur !== ''): ?>
                 <p class="message erreur"><?= htmlspecialchars($erreur) ?></p>
+            <?php endif; ?>
+
+            <?php if ($message !== ''): ?>
+                <p class="message succes"><?= htmlspecialchars($message) ?></p>
             <?php endif; ?>
 
             <form method="post" action="index.php">
