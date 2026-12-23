@@ -119,6 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton cr�
 
     <footer class="pied">
         <p>SAÉ Boggle, BUT Informatique 2<sup>e</sup> année</p>
+        <p><a href="confidentialite.php">Données personnelles</a></p>
     </footer>
 </body>
 </html>

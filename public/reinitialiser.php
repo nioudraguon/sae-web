@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../inc/session.php';
 require __DIR__ . '/../inc/bdd.php';
+header('Referrer-Policy: no-referrer'); // le navigateur ne transmet pas l'adresse contenant le jeton
 
 $jeton = $_POST['jeton'] ?? $_GET['jeton'] ?? '';
 $erreurs = [];
@@ -105,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton ré
             <?php if ($jeton_valide): ?> <!-- Formulaire affiché seulement si le lien est valide -->
 
             <form method="post" action="reinitialiser.php">
-                
+
                 <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
 
                 <!-- Jeton transmis par le lien de réinitialisation -->
