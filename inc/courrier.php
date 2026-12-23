@@ -6,8 +6,44 @@ require __DIR__ . '/../lib/PHPMailer/SMTP.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// Envoi par l'API du professeur (site en ligne, car Render bloque le SMTP)
+function envoyer_par_api(string $destinataire, string $lien, string $cle): bool {
+
+    $corps = json_encode([
+        'type' => 'password_reset',
+        'to' => $destinataire,
+        'link' => $lien,
+    ], JSON_UNESCAPED_SLASHES);
+
+    $ch = curl_init('https://tfressin.fr/elearning/api/v1/send');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $corps,
+        CURLOPT_HTTPHEADER => [
+            'Authorization: Bearer ' . $cle,
+            'Content-Type: application/json',
+        ],
+        CURLOPT_RETURNTRANSFER => true, // renvoie la réponse au lieu de l'afficher
+        CURLOPT_TIMEOUT => 10, // abandonne après 10 secondes
+    ]);
+    $reponse = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+
+    if ($reponse === false || $code !== 202) { // 202 = courriel accepté
+        error_log('Relais : code ' . $code);
+        return false;
+    }
+    return true;
+}
+
 // Envoi du lien de réinitialisation du mot de passe
 function reinitialisation_mdp(string $destinataire, string $lien): bool {
+
+    // En ligne par l'API : Local tjrs avec PHPMailer
+    $cle = getenv('RELAY_API_KEY');
+    if ($cle !== false && $cle !== '') {
+        return envoyer_par_api($destinataire, $lien, $cle);
+    }
 
     $mail = new PHPMailer(true);
     try {
