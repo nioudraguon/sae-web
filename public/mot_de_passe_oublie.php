@@ -17,21 +17,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $email = trim($email);
 
+    // Verification de l'existence de l'utilisateur
     $requete = $pdo->prepare('SELECT id FROM utilisateur WHERE lower(email) = lower(?)');
     $requete->execute([$email]);
-    $resultat = $requete->fetch();
+    $resultat = $requete->fetch(); 
 
-    if ($resultat !== false) {
+    if ($resultat !== false) { // si l'utilisateur existe
         $jeton = bin2hex(random_bytes(32));
         $requete = $pdo->prepare("INSERT INTO jeton_reinitialisation (id_utilisateur, jeton_hache, date_expiration) VALUES (?, ?, NOW() + INTERVAL '15 minutes')");
-        $requete->execute([$resultat['id'], hash('sha256', $jeton)]);
+        $requete->execute([$resultat['id'], hash('sha256', $jeton)]); // avec sha 256, il donne toujours le même résultat pour le jeton
         $lien = getenv('APP_URL') . '/reinitialiser.php?jeton=' . $jeton ;
         reinitialisation_mdp($email, $lien);
 
     }
 
     $traite = true;
-
 
 
 
