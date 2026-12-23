@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { // SI on n'a PAS reçu POST
     exit;
 
 }
-
+verifier_csrf();
 $_SESSION = []; // on vide les données de la session
 
 // Suppression du cookie de session dans le navigateur

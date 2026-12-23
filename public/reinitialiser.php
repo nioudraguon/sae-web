@@ -20,6 +20,8 @@ if (!$jeton_valide) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton réinitialiser)
 
+    verifier_csrf();
+
     $mdp = $_POST['mdp'] ?? '';
     $mdp_confirmation = $_POST['mdp_confirmation'] ?? '';
 
@@ -103,6 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton ré
             <?php if ($jeton_valide): ?> <!-- Formulaire affiché seulement si le lien est valide -->
 
             <form method="post" action="reinitialiser.php">
+                
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
 
                 <!-- Jeton transmis par le lien de réinitialisation -->
                 <input type="hidden" name="jeton" value="<?= htmlspecialchars($jeton) ?>">
@@ -115,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton ré
 
                 <button type="submit">Enregistrer</button>
             </form>
-            
+
             <?php endif; ?>
 
             <p class="liens"><a href="index.php">Retour à la connexion</a></p>

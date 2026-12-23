@@ -7,6 +7,8 @@ $traite = false; // formulaire pas encore traité à ce moment
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    verifier_csrf();
+
     $email = $_POST['email'] ?? '';
 
     if (!is_string($email)) {
@@ -67,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="post" action="mot_de_passe_oublie.php">
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <label for="email">Adresse e-mail</label>
                 <input type="email" id="email" name="email" required autocomplete="email">
 

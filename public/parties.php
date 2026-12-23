@@ -19,6 +19,7 @@ exiger_connexion();
         <div class="compte">
             <span>Connecté : <strong><?= htmlspecialchars($_SESSION['pseudo']) ?></strong></span>
             <form method="post" action="deconnexion.php">
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <button type="submit" class="bouton-secondaire">Se déconnecter</button>
             </form>
         </div>

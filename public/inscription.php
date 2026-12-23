@@ -11,6 +11,7 @@ if (isset($_SESSION['id'])) {
 $pseudo = '';$email = '';$erreurs= []; // les erreurs peuvent être multiples : pseudo invalide, email invalide, mdp trop court ...
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton créer compte)
+    verifier_csrf();
 
     $pseudo = $_POST['pseudo'] ?? '';
     $email = $_POST['email'] ?? '';
@@ -96,6 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a recu un POST (bouton cr�
             <?php endforeach; ?>
 
             <form method="post" action="inscription.php">
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <label for="pseudo">Pseudo</label>
                 <input type="text" id="pseudo" name="pseudo" required maxlength="30" autocomplete="username" value="<?= htmlspecialchars($pseudo) ?>"> <!-- Pour que le pseudo reste rempli -->
 
