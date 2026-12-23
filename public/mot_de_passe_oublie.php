@@ -1,3 +1,46 @@
+<?php
+require __DIR__ . '/../inc/session.php';
+require __DIR__ . '/../inc/bdd.php';
+require __DIR__ . '/../inc/courrier.php';
+
+$traite = false; // formulaire pas encore traité à ce moment
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = $_POST['email'] ?? '';
+
+    if (!is_string($email)) {
+        
+        $email = '';
+
+    }
+
+    $email = trim($email);
+
+    $requete = $pdo->prepare('SELECT id FROM utilisateur WHERE lower(email) = lower(?)');
+    $requete->execute([$email]);
+    $resultat = $requete->fetch();
+
+    if ($resultat !== false) {
+        $jeton = bin2hex(random_bytes(32));
+        $requete = $pdo->prepare("INSERT INTO jeton_reinitialisation (id_utilisateur, jeton_hache, date_expiration) VALUES (?, ?, NOW() + INTERVAL '15 minutes')");
+        $requete->execute([$resultat['id'], hash('sha256', $jeton)]);
+        $lien = getenv('APP_URL') . '/reinitialiser.php?jeton=' . $jeton ;
+        reinitialisation_mdp($email, $lien);
+
+    }
+
+    $traite = true;
+
+
+
+
+}
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -19,7 +62,9 @@
             <p>Indiquez l'adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
 
             <!-- Message identique, que l'adresse soit enregistrée ou non -->
-            <p class="message succes">Si un compte utilise cette adresse, un e-mail vient d'être envoyé.</p>
+            <?php if ($traite): ?>
+                <p class="message succes">Si un compte utilise cette adresse, un e-mail vient d'être envoyé.</p>
+            <?php endif; ?>
 
             <form method="post" action="mot_de_passe_oublie.php">
                 <label for="email">Adresse e-mail</label>
