@@ -19,6 +19,8 @@ if (isset($_GET['reinitialise'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton connecter)
 
+    verifier_csrf(); // PAS FONCTIONNEL PUISQUE 0 JETON CREE DANS LE FORMULAIRE AVANT LE POST
+
     $pseudo = $_POST['pseudo'] ?? '';
     $mdp = $_POST['mdp'] ?? '';
 

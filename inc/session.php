@@ -16,7 +16,7 @@ session_start(); // récupère ou crée la session
 
 // jeton csrf crée par session une seule fois
 if (!isset($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32))
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
 
 // Redirection vers l'accueil si aucun utilisateur n'est connecté
@@ -28,5 +28,17 @@ function exiger_connexion(): void
         exit;
     }
     header('Cache-control: no-store'); // pour ne pas garder la page en mémoire après une déconnexion
+
+}
+
+// Refuser un formulaire qui vient d'un autre site 
+function verifier_csrf() : void {
+
+    $jeton = $_POST['csrf'] ?? ''; 
+    if (!is_string($jeton) || !hash_equals($_SESSION['csrf'], $jeton)) { // on compare le jeton de la session et le jeton reçu du POST
+
+        http_response_code(403);
+        exit('Requête refusée.');
+    } 
 
 }
