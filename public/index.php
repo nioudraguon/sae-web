@@ -89,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // si on a reçu un POST (le bouton
             <?php endif; ?>
 
             <form method="post" action="index.php">
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <label for="pseudo">Pseudo</label>
                 <input type="text" id="pseudo" name="pseudo" required autocomplete="username" value="<?=  htmlspecialchars($pseudo) ?>"> <!-- Pour que le pseudo reste rempli -->
 
