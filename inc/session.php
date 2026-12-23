@@ -14,6 +14,11 @@ session_set_cookie_params([
 ]);
 session_start(); // récupère ou crée la session
 
+// jeton csrf crée par session une seule fois
+if (!isset($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32))
+}
+
 // Redirection vers l'accueil si aucun utilisateur n'est connecté
 function exiger_connexion(): void 
 {
